@@ -32,7 +32,7 @@ export default async function DashboardLayout({
   const { data: config } = await supabase.from('app_config').select('*')
   const adminEmails =
     config?.find((c) => c.key === 'ADMIN_EMAILS')?.value || 'fb07282535@gmail.com'
-  const adminList = adminEmails.split(',').map((e) => e.trim()).filter(Boolean)
+  const adminList = adminEmails.split(',').map((e: string) => e.trim()).filter(Boolean)
   const isAdmin = adminList.includes(user.email || '')
 
   const { data: profile } = await supabase
@@ -55,7 +55,7 @@ export default async function DashboardLayout({
         <nav className="flex-1 p-4 space-y-2">
           <Link href="/dashboard/create">
             <Button variant="ghost" className="w-full justify-start gap-2">
-              <ImageIcon className="w-4 h-4" />
+            <ImageIcon className="w-4 h-4" />
               Create
             </Button>
           </Link>
