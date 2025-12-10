@@ -4,10 +4,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { CreditCard, Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { toast } from 'sonner' // Assuming sonner or similar is installed? If not, use standard alert or just error state. 
-// I'll stick to basic error handling if I don't know the toast lib.
-// Looking at package.json (via list_dir earlier didn't show it but standard Shadcn uses it).
-// I'll avoid external toast lib for safety and use local state or alert.
+// import { toast } from 'sonner' // Removed to fix build error
 
 interface BuyButtonProps {
   packId: string
@@ -62,4 +59,3 @@ export function BuyButton({ packId, price, credits, variant = 'default' }: BuyBu
     </Button>
   )
 }
-
